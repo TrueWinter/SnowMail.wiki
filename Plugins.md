@@ -7,7 +7,7 @@ You can create plugins to extend SnowMail in the following ways:
 
 Place plugin JARs in `data/plugins` and restart SnowMail.
 
-For information on creating your own plugins, see [PLUGINS.md](PLUGINS.md).
+For information on creating your own plugins, see [Developing Plugins](https://github.com/TrueWinter/SnowMail/wiki/Developing-Plugins).
 
 ## Official Plugins
 
