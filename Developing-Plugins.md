@@ -28,6 +28,9 @@ main_class: com.example.exampleplugin.ExamplePlugin
 
 ## Developing Your Plugin
 
+> [!WARNING]
+> The plugin API is a beta feature. Breaking changes may be made at any time.
+
 Now you can start developing your plugin. The plugin's main class must extend `Plugin`.
 
 ```java
