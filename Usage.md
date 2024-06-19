@@ -15,6 +15,9 @@ npm install --save snowmail
 
 The client-side (npm package) and server-side (Docker image/Java app) code are versioned independently.
 
+> [!NOTE]
+> Having multiple contact forms on the same page is currently not supported.
+
 ## React
 
 *Minimum React version: v18.2.0*
