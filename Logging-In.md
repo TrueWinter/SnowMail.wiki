@@ -40,3 +40,5 @@ SnowMail will request the `snowmail` scope, and you should return the following 
 
 > [!NOTE]
 > Logging in via SSO will not create a new user account, nor will it match existing accounts. Instead, a null user will be used. Due to this, the `My Account` link in the navbar will be hidden.
+
+Set the callback URL on your OIDC server to `https://{snowmail_url}/login/sso/callback`. You should also configure your reverse proxy to send the `X-Forwarded-Proto` and `X-Forwarded-Host` headers to SnowMail.
