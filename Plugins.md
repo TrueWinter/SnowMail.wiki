@@ -45,7 +45,7 @@ This plugin sends a POST request to the URL of your choice. After installing the
 
 The requests will have a JSON body:
 - `submit` event:
-```json
+```json5
 {
   "type": "submit",
   "values": {
@@ -61,7 +61,7 @@ The requests will have a JSON body:
 }
 ```
 - `save` event:
-```json
+```json5
 {
   "type": "save",
   "form": {
