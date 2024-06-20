@@ -18,6 +18,27 @@ The client-side (npm package) and server-side (Docker image/Java app) code are v
 > [!NOTE]
 > Having multiple contact forms on the same page is currently not supported.
 
+### Properties
+
+The following properties are available to all usage methods below. Some methods may support (or require) additional properties.
+
+```ts
+interface Props {
+  url: string
+  id: string
+  // Use the getForm method exported by api.js to get the inputs.
+  inputs?: InputUnion[]
+  // If you'd like to submit the form yourself, pass a handler function.
+  handler?: (values: Record<string, any>) => Promise<HandlerReturnValue>
+  /*
+    Pass the `afterSubmit` function to run code after the form has submitted.
+    This will disable scrolling to the top of the form after submission.
+    Call the `scroll` function to scroll to the top of the form.
+  */
+  afterSubmit?: (scroll: () => void) => void
+}
+```
+
 ## React
 
 *Minimum React version: v18.2.0*
