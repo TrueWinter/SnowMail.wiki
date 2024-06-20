@@ -123,8 +123,8 @@ If you do not use a build process that supports importing from NPM, you can use 
   });
 </script>
 ```
-
-It is recommended to replace `latest` with a specific version number in production.
+> [!IMPORTANT]
+> It is recommended to replace `latest` with a specific version number in production.
 
 ### Server-Only
 
