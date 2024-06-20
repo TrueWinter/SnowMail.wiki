@@ -54,7 +54,7 @@ import ContactForm from 'snowmail/astro/ContactForm.astro';
 To enable SSR, just add the `ssr` prop. It is recommended to set the `data-mantine-color-scheme` attribute on the `html` element to either `light` or `dark` when using SSR to ensure styles are applied before hydration.
 
 > [!NOTE]
-> While it is possible to set the `providerProps` prop, the Astro component only supports properties that can be JSON serialized.
+> While it is possible to set the `providerProps` prop, the Astro component only supports properties that can be JSON serialized. If you need to pass a function property to `providerProps`, create your own component using the [NPM method below](#npm).
 
 If you use PurgeCSS, add the following to your config to prevent Mantine classes from being removed:
 ```js
