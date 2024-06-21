@@ -7,6 +7,10 @@ You can create plugins to extend SnowMail in the following ways:
 
 Place plugin JARs in `data/plugins` and restart SnowMail.
 
+Some plugins that add custom inputs have a settings form. Fill out all required fields in this form before saving.
+
+![firefox_7Q3QEMD4B6](https://github.com/TrueWinter/SnowMail/assets/30316407/580fbe62-b9dd-4e7c-a133-278ec93f4cb7)
+
 For information on creating your own plugins, see [Developing Plugins](https://github.com/TrueWinter/SnowMail/wiki/Developing-Plugins).
 
 ## Official Plugins
@@ -21,23 +25,13 @@ A few official plugins are published alongside SnowMail.
 
 This plugin adds a captcha widget and validation code for reCAPTCHA.
 
-You will need to set the following metadata properties:
-- `recaptcha-secret`: Website secret
-- `recaptcha-sitekey`: Website sitekey
-
-Then, add the reCAPTCHA input to the form. Leave the metadata placeholders as is, they'll be automatically replaced with the metadata values.
+To use, add the reCAPTCHA input to the form and fill out the settings form.
 
 ### SnowCaptcha
 
 This plugin adds a captcha widget and validation code for [SnowCaptcha](https://github.com/TrueWinter/SnowCaptcha/).
 
-You will need to set the following metadata properties:
-- `snowcaptcha-src`: URL of the SnowCaptcha JavaScript file (e.g. https://snowcaptcha.example.com/build/captcha/captcha.js)
-- `snowcaptcha-host`: URL of your SnowCaptcha instance (e.g. https://snowcaptcha.example.com)
-- `snowcaptcha-secret`: Website secret
-- `snowcaptcha-sitekey`: Website sitekey
-
-Then, add the SnowCaptcha input to the form. Leave the metadata placeholders as is, they'll be automatically replaced with the metadata values.
+To use, add the SnowCaptcha input to the form and fill out the settings form.
 
 ### Webhook
 
