@@ -64,6 +64,13 @@ public class EventListener implements Listener {
     // Handle the form submission
 
     /*
+      If your plugin needs to handle a custom input server-side, it's a good idea to
+      check if the input was added to the form. `getForm()` returns the inputs stored
+      in the database at the time of the submission, so it's safe from client-side tampering.
+    */
+    if (!Form.recursivelyGetInputs(e.getForm().getInputs()).containsKey("myinput")) return;
+
+    /*
       Some events are cancellable. Cancelled events prevent SnowMail from
       handling the event (e.g. cancelling a FormSubmissionEvent event will
       stop SnowMail from sending an email for the submission) and prevent
@@ -79,6 +86,9 @@ public class EventListener implements Listener {
 Note that all listeners are blocking, so please ensure your plugin does what it needs to as quickly as possible.
 
 ### Example: Registering an Input
+
+> [!IMPORTANT]
+> If you change an input, users will need to remove and re-add the input for changes to take effect. This is because forms are designed to continue working even if a plugin is removed. It is possible to use the API to edit forms after an update, but this is not recommended as users may have customized the input.
 
 ```java
 // In the onLoad() method
@@ -113,6 +123,29 @@ getApi().registerInput(email);
 > [!NOTE]
 > At this time, a custom input can only be used once in a form.
 
+### Example: Creating a Settings Form
+
+If you require users to configure an input, you can add a settings form.
+
+![firefox_7Q3QEMD4B6](https://github.com/TrueWinter/SnowMail/assets/30316407/6140aef9-0ddd-4d0e-bf5b-3dcd218b9a33)
+
+```java
+// Your custom input
+Input input;
+LinkedList<Input> settings = new LinkedList<>();
+
+TextInput foo = new TextInput();
+// It is recommended to prefix settings with your plugin name
+foo.setName("myplugin-foo");
+foo.setLabel("Foo");
+foo.setRequired(true);
+settings.add(foo);
+
+input.getSettings().addAll(settings);
+getApi().registerInput(input);
+```
+
+If you need the setting value client-side, add `%metadata:myplugin-foo%` to the input and this will automatically be replaced by the value the user set.
 
 ### Example: Plugin with Config File
 
