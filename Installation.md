@@ -1,3 +1,6 @@
+> [!TIP]
+> Don't want to host and manage your own instance? Binaryfrost offers [managed SnowMail hosting](https://binaryfrost.net/products/snowmail/).
+
 Download the Docker compose file from GitHub.
 
 ```sh
